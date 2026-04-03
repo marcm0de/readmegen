@@ -1,65 +1,94 @@
-import Image from "next/image";
+'use client';
+
+import { useEffect } from 'react';
+import { useReadmeStore } from '@/store/readme-store';
+import Header from '@/components/Header';
+import EditorForm from '@/components/EditorForm';
+import MarkdownPreview from '@/components/MarkdownPreview';
+import RawMarkdown from '@/components/RawMarkdown';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Eye, Code, Edit3 } from 'lucide-react';
+
+const tabs = [
+  { key: 'editor' as const, label: 'Editor', icon: <Edit3 size={14} /> },
+  { key: 'preview' as const, label: 'Preview', icon: <Eye size={14} /> },
+  { key: 'raw' as const, label: 'Raw', icon: <Code size={14} /> },
+];
 
 export default function Home() {
+  const { darkMode, activeTab, setActiveTab } = useReadmeStore();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
+      <Header />
+      <div className="max-w-7xl mx-auto">
+        {/* Mobile tabs */}
+        <div className="md:hidden flex border-b" style={{ borderColor: 'var(--border)' }}>
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className="flex-1 flex items-center justify-center gap-1.5 py-3 text-sm font-medium transition-colors relative"
+              style={{ color: activeTab === tab.key ? 'var(--accent)' : 'var(--text-secondary)' }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              {tab.icon} {tab.label}
+              {activeTab === tab.key && (
+                <motion.div
+                  layoutId="activeTab"
+                  className="absolute bottom-0 left-0 right-0 h-0.5"
+                  style={{ background: 'var(--accent)' }}
+                />
+              )}
+            </button>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="flex flex-col md:flex-row" style={{ minHeight: 'calc(100vh - 64px)' }}>
+          {/* Editor Panel */}
+          <div
+            className={`md:w-[45%] md:border-r overflow-y-auto ${activeTab !== 'editor' ? 'hidden md:block' : ''}`}
+            style={{ borderColor: 'var(--border)', maxHeight: 'calc(100vh - 64px)' }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <EditorForm />
+          </div>
+
+          {/* Preview/Raw Panel */}
+          <div
+            className={`md:w-[55%] overflow-y-auto ${activeTab === 'editor' ? 'hidden md:block' : ''}`}
+            style={{ maxHeight: 'calc(100vh - 64px)' }}
           >
-            Documentation
-          </a>
+            {/* Desktop sub-tabs */}
+            <div className="hidden md:flex border-b sticky top-0 z-10" style={{ borderColor: 'var(--border)', background: 'var(--bg)' }}>
+              {[tabs[1], tabs[2]].map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveTab(tab.key)}
+                  className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium transition-colors relative"
+                  style={{ color: (activeTab === tab.key || (activeTab === 'editor' && tab.key === 'preview')) ? 'var(--accent)' : 'var(--text-secondary)' }}
+                >
+                  {tab.icon} {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab === 'raw' ? 'raw' : 'preview'}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                {activeTab === 'raw' ? <RawMarkdown /> : <MarkdownPreview />}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

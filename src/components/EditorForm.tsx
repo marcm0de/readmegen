@@ -4,6 +4,7 @@ import { useReadmeStore, TemplateName } from '@/store/readme-store';
 import BadgePicker from './BadgePicker';
 import TechPicker from './TechPicker';
 import ScreenshotBuilder from './ScreenshotBuilder';
+import ImportPackageJson from './ImportPackageJson';
 import { LICENSE_OPTIONS } from '@/lib/templates';
 import { Layout, Zap, BookOpen, Award } from 'lucide-react';
 
@@ -60,6 +61,9 @@ export default function EditorForm() {
           ))}
         </div>
       </div>
+
+      {/* Import from package.json */}
+      <ImportPackageJson />
 
       {/* Basic Info */}
       <div className="space-y-3">

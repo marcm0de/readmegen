@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ReadmeGen 📝
+
+A visual README.md generator for your projects. Fill in the fields, pick badges and tech stack icons, and get a polished README — with live preview and raw markdown export.
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss)
+
+## Features
+
+- **Form-Based Editor** — Fill in project name, description, features, installation steps, and more
+- **Badge Picker** — Add shields.io badges for license, version, build status, etc.
+- **Tech Stack Picker** — Select technologies and get formatted badge rows
+- **Live Preview** — See your rendered README update in real time
+- **Raw Markdown** — Copy or download the generated markdown
+- **Screenshot Builder** — Placeholder section for project screenshots
+- **Multiple Templates** — Choose from different README layouts
+- **Dark/Light Mode** — Toggle between themes
+- **Persistent State** — Your progress is saved via Zustand + localStorage
+
+## Screenshot
+
+<!-- Add a screenshot here -->
+![ReadmeGen Screenshot](screenshot.png)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+git clone https://github.com/marcm0de/readmegen.git
+cd readmegen
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Next.js 16](https://nextjs.org/) (App Router)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [Zustand](https://zustand-demo.pmnd.rs/) (State Management + Persistence)
+- [Framer Motion](https://www.framer.com/motion/) (Animations)
+- [Lucide React](https://lucide.dev/) (Icons)
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
